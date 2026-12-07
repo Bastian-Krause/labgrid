@@ -1,0 +1,5 @@
+---
+features:
+  - |
+    Agent modules are now loaded with their real filename. Tracebacks now show
+    the source that was actually loaded.

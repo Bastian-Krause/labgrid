@@ -145,7 +145,7 @@ class AgentWrapper:
         with open(filename, 'r') as source_fd:
             source = source_fd.read()
 
-        self.call('load', name, source)
+        self.call('load', name, source, filename)
 
         proxy = ModuleProxy(self, name)
         self.loaded[name] = proxy

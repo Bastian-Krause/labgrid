@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import json
+import linecache
 import os
 import signal
 import sys
@@ -53,9 +54,11 @@ class Agent:
         assert name not in self.methods
         self.methods[name] = func
 
-    def load(self, name, source):
+    def load(self, name, source, filename):
         module = types.ModuleType(name)
-        exec(compile(source, f'<loaded {name}>', 'exec'), module.__dict__)
+        # make tracebacks show the source that was actually loaded, also on remote hosts
+        linecache.cache[filename] = (len(source), None, source.splitlines(True), filename)
+        exec(compile(source, filename, 'exec'), module.__dict__)
         for k, v in module.methods.items():  # pylint: disable=no-member
             self.register(f'{name}.{k}', v)
 
